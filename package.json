@@ -1,0 +1,52 @@
+{
+  "name": "@octolo/js-builder",
+  "version": "0.1.0",
+  "description": "Shared builder primitives: palette, appearance presets and DOM helpers.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/octolo/js-builder.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser.js": "./browser/js-builder.js",
+    "./demo-shell.css": "./src/demo-shell.css"
+  },
+  "files": [
+    "dist",
+    "browser",
+    "src/demo-shell.css"
+  ],
+  "keywords": [
+    "builder",
+    "palette",
+    "theme",
+    "vanilla",
+    "typescript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@octolo/js-ui": "file:../js-ui"
+  },
+  "scripts": {
+    "build": "node scripts/build-browser.js",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@octolo/js-ui": ["../js-ui/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}
