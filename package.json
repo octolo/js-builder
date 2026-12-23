@@ -1,6 +1,6 @@
 {
   "name": "@octolo/js-builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared builder primitives: palette, appearance presets and DOM helpers.",
   "repository": {
     "type": "git",
@@ -34,7 +34,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@octolo/js-ui": "file:../js-ui"
+    "@octolo/js-ui": "^0.1.0"
   },
   "scripts": {
     "build": "node scripts/build-browser.js",
