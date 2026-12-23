@@ -52,9 +52,18 @@ jobs:
         working-directory: js-ui
       - run: npm ci
         working-directory: js-builder
-      - run: npm test
+      - run: npm run lint
+        working-directory: js-builder
+      - run: npm run build
+        working-directory: js-builder
+      - name: Check committed browser bundle
+        working-directory: js-builder
+        run: git diff --exit-code -- browser/js-builder.js
+      - run: npm test --ignore-scripts
         working-directory: js-builder
       - run: npm run typecheck
+        working-directory: js-builder
+      - run: npm run pack:check
         working-directory: js-builder
       - run: npm publish --access public
         working-directory: js-builder
