@@ -1,0 +1,60 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: js-builder
+      - uses: actions/checkout@v6
+        with:
+          repository: octolo/js-ui
+          path: js-ui
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify release version
+        working-directory: js-builder
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node -e '
+            const [version] = process.argv.slice(1);
+            const manifest = require("./package.json");
+            if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version)) {
+              console.error(`Release tag must use a stable version: v${version}`);
+              process.exit(1);
+            }
+            if (manifest.version !== version) {
+              console.error(`version ${manifest.version} does not match tag ${version}`);
+              process.exit(1);
+            }
+            if (String(manifest.dependencies["@octolo/js-ui"] ?? "").startsWith("file:")) {
+              console.error("@octolo/js-ui must be a published npm version, not a local path");
+              process.exit(1);
+            }
+          ' "$version"
+      - run: npm ci
+        working-directory: js-ui
+      - run: npm run build
+        working-directory: js-ui
+      - run: npm ci
+        working-directory: js-builder
+      - run: npm test
+        working-directory: js-builder
+      - run: npm run typecheck
+        working-directory: js-builder
+      - run: npm publish --access public
+        working-directory: js-builder

@@ -31,3 +31,21 @@ npm test
 npm run typecheck
 npm run build
 ```
+
+## Publication
+
+La publication passe par GitHub Actions et npm trusted publishing.
+Configure le Trusted Publisher du paquet `@octolo/js-builder` :
+
+- Organization: `octolo`
+- Repository: `js-builder`
+- Workflow filename: `publish.yml`
+- Allow direct `npm publish`
+
+La version de `package.json` doit correspondre au tag. Une version déjà
+présente sur npm ne peut pas être republiée.
+
+```bash
+git tag v0.1.1
+git push origin v0.1.1
+```
