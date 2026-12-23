@@ -11,7 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  lint:
+    name: Lint and typecheck
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -34,6 +35,8 @@ jobs:
         working-directory: js-builder
       - run: npm run lint
         working-directory: js-builder
+      - run: npm run lint:complexity
+        working-directory: js-builder
       - run: npm run build
         working-directory: js-builder
       - name: Check committed browser bundle
@@ -41,7 +44,94 @@ jobs:
         run: git diff --exit-code -- browser/js-builder.js
       - run: npm run typecheck
         working-directory: js-builder
+
+  tests:
+    name: Unit tests (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22, 24]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: js-builder
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: js-builder/package-lock.json
+      - run: npm ci
+        working-directory: js-builder
+      - run: npm run build
+        working-directory: js-builder
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
       - run: npm test --ignore-scripts
+        working-directory: js-builder
+
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: js-builder
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: js-builder/package-lock.json
+      - run: npm ci
+        working-directory: js-builder
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: js-builder
+      - run: npm run build
+        working-directory: js-builder
+      - run: npm run test:browser
+        working-directory: js-builder
+      - name: Upload browser test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-test-results
+          path: js-builder/test-results/
+          if-no-files-found: ignore
+
+  package:
+    name: Check npm packages
+    needs: [lint, tests, browser]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: js-builder
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: js-builder/package-lock.json
+      - run: npm ci
+        working-directory: js-builder
+      - run: npm run build
         working-directory: js-builder
       - run: npm run pack:check
         working-directory: js-builder
+      - name: Audit dependencies
+        working-directory: js-builder
+        run: npm audit --audit-level=high
+
+  analyze:
+    name: Analyze JavaScript and TypeScript
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v4

@@ -7,8 +7,9 @@
       "src/**",
       "test/**",
       "scripts/**",
+      "playwright.config.js",
       "!**/dist",
-      "!**/browser",
+      "!browser",
       "!**/node_modules"
     ]
   },

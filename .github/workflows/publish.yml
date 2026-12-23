@@ -54,6 +54,8 @@ jobs:
         working-directory: js-builder
       - run: npm run lint
         working-directory: js-builder
+      - run: npm run lint:complexity
+        working-directory: js-builder
       - run: npm run build
         working-directory: js-builder
       - name: Check committed browser bundle
@@ -63,7 +65,13 @@ jobs:
         working-directory: js-builder
       - run: npm run typecheck
         working-directory: js-builder
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: js-builder
+      - run: npm run test:browser
+        working-directory: js-builder
       - run: npm run pack:check
+        working-directory: js-builder
+      - run: npm audit --audit-level=high
         working-directory: js-builder
       - run: npm publish --access public
         working-directory: js-builder
