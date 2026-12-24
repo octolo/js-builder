@@ -3,8 +3,7 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@octolo/js-ui": ["../js-ui/src/index.ts"],
-      "@octolo/js-overlay": ["../js-overlay/packages/core/src/index.ts"]
+      "@octolo/js-ui": ["../js-ui/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"]

@@ -41,9 +41,11 @@ jobs:
               console.error(`version ${manifest.version} does not match tag ${version}`);
               process.exit(1);
             }
-            if (String(manifest.dependencies["@octolo/js-ui"] ?? "").startsWith("file:")) {
-              console.error("@octolo/js-ui must be a published npm version, not a local path");
-              process.exit(1);
+            for (const name of ["@octolo/js-ui", "@octolo/js-overlay"]) {
+              if (String(manifest.dependencies[name] ?? "").startsWith("file:")) {
+                console.error(`${name} must be a published npm version, not a local path`);
+                process.exit(1);
+              }
             }
           ' "$version"
       - run: npm ci
