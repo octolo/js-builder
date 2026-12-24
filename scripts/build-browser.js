@@ -28,7 +28,7 @@ await esbuild.build({
   format: "esm",
   platform: "neutral",
   target: "es2022",
-  external: ["@octolo/js-ui"],
+  external: ["@octolo/js-ui", "@octolo/js-overlay"],
   sourcemap: true,
   logLevel: "warning"
 });

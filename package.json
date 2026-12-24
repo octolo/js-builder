@@ -15,12 +15,18 @@
       "import": "./dist/index.js"
     },
     "./browser.js": "./browser/js-builder.js",
-    "./demo-shell.css": "./src/demo-shell.css"
+    "./demo-shell.css": "./src/demo-shell.css",
+    "./builder-chrome.css": "./src/builder-chrome.css",
+    "./demo-workspace.css": "./src/demo-workspace.css",
+    "./builder-tree.css": "./src/builder-tree.css"
   },
   "files": [
     "dist",
     "browser",
-    "src/demo-shell.css"
+    "src/demo-shell.css",
+    "src/builder-chrome.css",
+    "src/demo-workspace.css",
+    "src/builder-tree.css"
   ],
   "keywords": [
     "builder",
@@ -34,6 +40,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@octolo/js-overlay": "^0.8.2",
     "@octolo/js-ui": "^0.1.0"
   },
   "scripts": {

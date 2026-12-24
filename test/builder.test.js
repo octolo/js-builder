@@ -29,5 +29,38 @@ describe("js-builder", () => {
     assert.deepEqual([...api.viewPanels("builder-code")], ["builder", "code"]);
     assert.equal(api.workspaceView(new Set(["playground", "code"])), "playground-code");
     assert.equal(api.sanitizeHref("javascript:alert(1)"), null);
+    assert.equal(api.safeHref("javascript:alert(1)"), "");
+    assert.equal(api.safeHref("https://example.com"), "https://example.com");
+    assert.equal(api.normalizeColorScheme("nope"), "auto");
+    assert.equal(
+      api.createDemoSettingsFormConfig({ theme: "glass" }).fields.length,
+      3
+    );
+    assert.deepEqual(
+      api.clearedDemoColorPresetValues({ colorPreset: "frosted", theme: "glass" }),
+      {
+        colorPreset: "",
+        theme: "glass",
+        primaryColorEnabled: false,
+        secondaryColorEnabled: false
+      }
+    );
+    assert.equal(api.automaticPickerSwatch, "#cbd5e1");
+    assert.equal(api.demoFrameworks("JSOverlay", "overlay")[1].id, "vanilla-classic");
+    assert.equal(api.validatePresetRecords([{
+      id: "one",
+      title: "One",
+      description: "Desc",
+      category: "Cat"
+    }])[0].id, "one");
+    assert.match(
+      api.createClassicDocument({
+        title: "Demo",
+        stylesheets: ["./style.css"],
+        scripts: ["./app.js"],
+        inlineScript: "console.log(1)"
+      }),
+      /<div id="app"><\/div>/
+    );
   });
 });

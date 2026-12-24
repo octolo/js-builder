@@ -1,0 +1,90 @@
+:root,
+[data-builder-scheme] {
+  color-scheme: light dark;
+  --jsb-page: #e6e4df;
+  --jsb-text: #1c1b19;
+  --jsb-muted: #666;
+  --jsb-surface: #f7f5f1;
+  --jsb-surface-strong: #fff;
+  --jsb-border: #d5d0c8;
+  --jsb-border-strong: #ccc;
+  --jsb-line: #ddd;
+  --jsb-hover: #f2f2f2;
+  --jsb-drop: #f6f6f6;
+  --jsb-mark: #222;
+  --jsb-outline: #777;
+  --jsb-danger-surface: #f8d7d7;
+  --jsb-note: #555;
+  --jsb-code: #f4f4f4;
+  --jsb-overlay: rgb(0 0 0 / 35%);
+  --jsb-accent: #2979ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-builder-scheme="light"]),
+  [data-builder-scheme="auto"] {
+    --jsb-page: #1a1916;
+    --jsb-text: #f3efe8;
+    --jsb-muted: #b7b0a6;
+    --jsb-surface: #262420;
+    --jsb-surface-strong: #403d39;
+    --jsb-border: #4e4a44;
+    --jsb-border-strong: #5e5952;
+    --jsb-line: #3a3631;
+    --jsb-hover: #4a463f;
+    --jsb-drop: #221f1c;
+    --jsb-mark: #f3efe8;
+    --jsb-outline: #8d877d;
+    --jsb-danger-surface: #4a2e2b;
+    --jsb-note: #b7b0a6;
+    --jsb-code: #221f1c;
+    --jsb-overlay: rgb(0 0 0 / 55%);
+  }
+}
+
+[data-builder-scheme="light"],
+:root[data-builder-scheme="light"] {
+  color-scheme: light;
+  --jsb-page: #e6e4df;
+  --jsb-text: #1c1b19;
+  --jsb-muted: #666;
+  --jsb-surface: #f7f5f1;
+  --jsb-surface-strong: #fff;
+  --jsb-border: #d5d0c8;
+  --jsb-border-strong: #ccc;
+  --jsb-line: #ddd;
+  --jsb-hover: #f2f2f2;
+  --jsb-drop: #f6f6f6;
+  --jsb-mark: #222;
+  --jsb-outline: #777;
+  --jsb-danger-surface: #f8d7d7;
+  --jsb-note: #555;
+  --jsb-code: #f4f4f4;
+  --jsb-overlay: rgb(0 0 0 / 35%);
+}
+
+[data-builder-scheme="dark"],
+:root[data-builder-scheme="dark"] {
+  color-scheme: dark;
+  --jsb-page: #1a1916;
+  --jsb-text: #f3efe8;
+  --jsb-muted: #b7b0a6;
+  --jsb-surface: #262420;
+  --jsb-surface-strong: #403d39;
+  --jsb-border: #4e4a44;
+  --jsb-border-strong: #5e5952;
+  --jsb-line: #3a3631;
+  --jsb-hover: #4a463f;
+  --jsb-drop: #221f1c;
+  --jsb-mark: #f3efe8;
+  --jsb-outline: #8d877d;
+  --jsb-danger-surface: #4a2e2b;
+  --jsb-note: #b7b0a6;
+  --jsb-code: #221f1c;
+  --jsb-overlay: rgb(0 0 0 / 55%);
+}
+
+body {
+  background: var(--jsb-page);
+  color: var(--jsb-text);
+}

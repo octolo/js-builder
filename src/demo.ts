@@ -32,6 +32,10 @@ export function isHexColor(value: unknown): value is string {
   return typeof value === "string" && readHexColor(value) !== undefined;
 }
 
+export function normalizeColorScheme(value: unknown): DemoScheme {
+  return value === "light" || value === "dark" ? value : "auto";
+}
+
 export function requireElement<Element extends HTMLElement>(
   element: Element | null
 ): Element {

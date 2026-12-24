@@ -1,0 +1,136 @@
+:root,
+body.__DEMO__ .__B__ {
+  --jsb-page: var(--demo-bg);
+  --jsb-text: var(--demo-text);
+  --jsb-muted: var(--demo-muted);
+  --jsb-surface: var(--demo-surface-soft);
+  --jsb-surface-strong: var(--demo-surface);
+  --jsb-border: var(--demo-border);
+  --jsb-border-strong: var(--demo-border);
+  --jsb-line: var(--demo-border);
+  --jsb-hover: var(--demo-accent-soft);
+  --jsb-mark: var(--demo-accent);
+  --jsb-accent: var(--demo-accent);
+  --jsb-outline: var(--demo-border);
+  --jsb-danger-surface: color-mix(in srgb, #b42318 18%, var(--demo-surface));
+  --jsb-note: var(--demo-muted);
+  --jsb-code: var(--demo-surface-soft);
+  --jsb-overlay: rgb(0 0 0 / 40%);
+}
+
+body.__DEMO__ .__B__ {
+  color-scheme: inherit;
+}
+
+body.__DEMO__ .__B__-layout {
+  column-gap: 1.25rem;
+}
+
+body.__DEMO__ .__B__-structure {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 1rem;
+  background: var(--demo-surface);
+  box-shadow: 0 8px 24px rgb(34 45 70 / 4%);
+}
+
+body.__DEMO__ .__B__-item {
+  border-color: var(--demo-border);
+  border-radius: 0.65rem;
+  background: var(--demo-surface);
+  box-shadow: 0 2px 8px rgb(34 45 70 / 4%);
+}
+
+body.__DEMO__ .__B__-nested {
+  border-color: color-mix(in srgb, var(--demo-accent) 32%, var(--demo-border));
+  border-radius: 0.75rem;
+  background: var(--demo-surface-soft);
+}
+
+body.__DEMO__ .__B__-section-heading h2 {
+  letter-spacing: -0.035em;
+}
+
+body[data-demo-preset-kind] #builder .__B__-layout {
+  display: contents;
+}
+
+body[data-demo-preset-kind] #builder .__B__-theme-bar,
+body[data-demo-preset-kind] #builder .__B__-notes,
+body[data-demo-preset-kind] #builder .__B__-structure-heading,
+body[data-demo-preset-kind] #builder .__B__-preview-heading,
+body[data-demo-preset-kind] #builder .__B__ > details {
+  display: none;
+}
+
+body[data-demo-preset-kind] .__B__-structure {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-demo-preset-kind] .__B__-item,
+body[data-demo-preset-kind] .__B__-nested-header {
+  height: auto;
+  min-height: var(--__B__-control);
+  flex-wrap: wrap;
+}
+
+body[data-demo-preset-kind] .__B__-item .__B__-name,
+body[data-demo-preset-kind] .__B__-nested-header .__B__-name {
+  flex: 1 1 12rem;
+}
+
+body[data-demo-preset-kind] .__B__-actions {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+body[data-demo-preset-kind] .__B__-actions > .__B__-icon {
+  height: var(--__B__-control);
+}
+
+@container __B__-row (max-width: 30rem) {
+  body[data-demo-preset-kind] .__B__-item .__B__-name,
+  body[data-demo-preset-kind] .__B__-nested-header .__B__-name {
+    flex-basis: 0;
+  }
+}
+
+html[data-demo-view="none"] body[data-demo-preset-kind] .__B__-structure-heading,
+html[data-demo-view="none"] body[data-demo-preset-kind] .__B__-preview-heading {
+  display: none;
+}
+
+body[data-demo-preset-kind] #builder .__B__,
+body[data-demo-preset-kind] #builder .__B__-layout {
+  display: block;
+}
+
+body[data-demo-preset-kind] #builder .__B__-preview-column {
+  display: none;
+}
+
+body[data-demo-preset-kind] #builder .__B__-structure {
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+
+body.demo-shell :where(.__B__-structure, .__B__-json) {
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color:
+    color-mix(in srgb, var(--demo-muted) 75%, transparent) transparent;
+}
+
+body.demo-shell :where(.__B__-structure, .__B__-json):where(:hover, :focus-within) {
+  scrollbar-color: var(--demo-muted) transparent;
+}

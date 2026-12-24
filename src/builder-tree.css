@@ -1,0 +1,213 @@
+.__B__ {
+  --__B__-space: 0.35rem;
+  --__B__-control: 2.75rem;
+  --__B__-frame: 2px;
+  color: var(--jsb-text);
+  color-scheme: light dark;
+  font: 16px system-ui, sans-serif;
+}
+
+.__B__-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2rem;
+  row-gap: 0.5rem;
+  align-items: stretch;
+}
+
+.__B__-structure-heading {
+  grid-area: structure-title;
+}
+
+.__B__-preview-heading {
+  grid-area: preview-title;
+}
+
+.__B__-theme-bar {
+  grid-area: colors;
+}
+
+.__B__-structure {
+  grid-area: builder;
+}
+
+.__B__-preview-column {
+  grid-area: preview;
+}
+
+.__B__-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.__B__-section-heading h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.__B__-section-heading a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.__B__-section-heading a:hover {
+  text-decoration: underline;
+}
+
+.__B__-preview-name {
+  color: var(--jsb-muted);
+  font-size: 0.95rem;
+}
+
+.__B__-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--__B__-space);
+  min-height: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.__B__-empty-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--__B__-control);
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px dashed var(--jsb-border-strong);
+  border-radius: 0.35rem;
+  background: color-mix(in oklab, var(--jsb-surface-strong) 70%, transparent);
+  color: var(--jsb-muted);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.__B__-item {
+  display: flex;
+  align-items: stretch;
+  height: var(--__B__-control);
+  margin: 0;
+  border: 1px solid var(--jsb-border-strong);
+  background: var(--jsb-surface-strong);
+}
+
+.__B__-item,
+.__B__-nested-header {
+  container: __B__-row / inline-size;
+}
+
+.__B__-item > .__B__-handle,
+.__B__-nested-header > .__B__-handle {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem;
+}
+
+.__B__-name {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.__B__-nested-header .__B__-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding-block: 0.1rem;
+  line-height: 1.05;
+}
+
+.__B__-nested-header .__B__-name small {
+  color: var(--jsb-muted);
+  font-size: 0.68rem;
+  font-weight: 450;
+  line-height: 1;
+}
+
+.__B__-handle {
+  color: var(--jsb-muted);
+  user-select: none;
+}
+
+.__B__-actions {
+  display: flex;
+  align-self: stretch;
+  margin-left: auto;
+}
+
+.__B__-icon {
+  display: inline-flex;
+  flex: 0 0 var(--__B__-control);
+  align-items: center;
+  justify-content: center;
+  width: var(--__B__-control);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--jsb-line);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.__B__-icon:hover {
+  background: var(--jsb-hover);
+}
+
+.__B__-icon:focus-visible {
+  outline: 2px solid var(--jsb-mark);
+  outline-offset: -2px;
+}
+
+.__B__-stack {
+  display: grid;
+  flex: 0 0 calc(var(--__B__-control) / 2);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: calc(var(--__B__-control) / 2);
+  height: var(--__B__-control);
+  border-left: 1px solid var(--jsb-line);
+}
+
+.__B__-stack .__B__-icon {
+  width: 100%;
+  min-height: 0;
+  border-left: 0;
+}
+
+.__B__-stack .__B__-icon + .__B__-icon {
+  border-top: 1px solid var(--jsb-line);
+}
+
+.__B__-nested {
+  display: flex;
+  flex-direction: column;
+  gap: var(--__B__-space);
+  margin: 0;
+  padding: var(--__B__-space);
+  border: var(--__B__-frame) dotted var(--jsb-outline);
+}
+
+.__B__-nested-header {
+  display: flex;
+  align-items: stretch;
+  height: var(--__B__-control);
+  margin: calc(var(--__B__-space) * -1) calc(var(--__B__-space) * -1) 0;
+  border-bottom: 1px solid var(--jsb-line);
+}

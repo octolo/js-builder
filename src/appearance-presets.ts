@@ -1,4 +1,5 @@
 import type { UiColorScheme, UiTheme } from "@octolo/js-ui";
+import { rootFontSizePx } from "./demo-chrome.ts";
 
 export interface AppearanceColorPreset {
   id: string;
@@ -79,8 +80,6 @@ export function appearanceColorPreset(
 ): AppearanceColorPreset | undefined {
   return appearanceColorPresets.find((preset) => preset.id === id);
 }
-
-const rootFontSizePx = 16;
 
 export function appearancePresetRadiusPx(
   radius: string | number | undefined
