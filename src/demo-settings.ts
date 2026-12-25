@@ -104,7 +104,8 @@ export function createDemoSettingsFormConfig(
                 options: [
                   { value: "none", label: "No theme" },
                   { value: "default", label: "Default" },
-                  { value: "glass", label: "Glass" }
+                  { value: "glass", label: "Glass" },
+                  { value: "octolo", label: "Octolo" }
                 ]
               },
               {

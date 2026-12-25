@@ -15,6 +15,13 @@ describe("js-builder", () => {
       "frosted"
     );
     assert.equal(api.appearanceColorPreset("citrus")?.primaryColor, "#fff0dd");
+    assert.equal(api.appearanceColorPreset("octolo")?.theme, "octolo");
+    assert.equal(api.appearanceColorPreset("octolo")?.primaryColor, "#69dfa4");
+    assert.equal(api.appearanceColorPreset("octolo")?.secondaryColor, "#273583");
+    assert.equal(api.appearanceColorPreset("octolo-primary")?.theme, "octolo");
+    assert.equal(api.appearanceColorPreset("octolo-primary")?.secondaryColor, "#145233");
+    assert.equal(api.appearanceColorPreset("octolo-secondary")?.theme, "octolo");
+    assert.equal(api.appearanceColorPreset("octolo-secondary")?.primaryColor, "#f5f6fb");
   });
 
   it("re-exports palette helpers from js-ui", () => {

@@ -72,6 +72,36 @@ export const appearanceColorPresets: AppearanceColorPreset[] = [
     radius: "2px",
     primaryColor: "#fff0dd",
     secondaryColor: "#8a3600"
+  },
+  {
+    id: "octolo",
+    title: "Octolo",
+    description: "Principal Octolo look: mint primary with navy secondary.",
+    theme: "octolo",
+    colorScheme: "light",
+    radius: "11px",
+    primaryColor: "#69dfa4",
+    secondaryColor: "#273583"
+  },
+  {
+    id: "octolo-primary",
+    title: "Octolo primary",
+    description: "Mint surfaces built from the Octolo primary green.",
+    theme: "octolo",
+    colorScheme: "light",
+    radius: "11px",
+    primaryColor: "#f3fcf8",
+    secondaryColor: "#145233"
+  },
+  {
+    id: "octolo-secondary",
+    title: "Octolo secondary",
+    description: "Navy surfaces built from the Octolo secondary blue.",
+    theme: "octolo",
+    colorScheme: "light",
+    radius: "11px",
+    primaryColor: "#f5f6fb",
+    secondaryColor: "#273583"
   }
 ];
 
@@ -109,6 +139,11 @@ export function appearancePresetRadiusRem(
   return px === undefined ? undefined : px / rootFontSizePx;
 }
 
+function octoloPresetTheme(theme: string | undefined): string {
+  if (theme === "octolo-primary" || theme === "octolo-secondary") return "octolo";
+  return theme ?? "default";
+}
+
 function sameColor(actual: string | undefined, expected: string): boolean {
   return actual?.toLowerCase() === expected.toLowerCase();
 }
@@ -129,8 +164,9 @@ export function matchAppearanceColorPreset(options: {
   secondaryColor?: string | undefined;
 }): string {
   const radiusPx = appearancePresetRadiusPx(options.radius);
+  const theme = octoloPresetTheme(options.theme);
   for (const preset of appearanceColorPresets) {
-    if (preset.theme !== (options.theme ?? "default")) continue;
+    if (preset.theme !== theme) continue;
     if (!presetRadiusMatches(radiusPx, preset.radius)) continue;
     if (!sameColor(options.primaryColor, preset.primaryColor)) continue;
     if (!sameColor(options.secondaryColor, preset.secondaryColor)) continue;
