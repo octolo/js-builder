@@ -48,6 +48,6 @@ The `package.json` version must match the tag. A version already on npm
 cannot be published again.
 
 ```bash
-git tag v0.1.3
-git push origin v0.1.3
+git tag v0.1.4
+git push origin v0.1.4
 ```
