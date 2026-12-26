@@ -1,7 +1,7 @@
 {
   "name": "@octolo/js-builder",
   "version": "0.1.3",
-  "description": "Shared builder primitives: palette, appearance presets and DOM helpers.",
+  "description": "Shared builder chrome, color palettes, and appearance presets for Octolo form and overlay editors.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/octolo/js-builder.git"

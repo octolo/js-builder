@@ -1,17 +1,16 @@
 # @octolo/js-builder
 
-Primitives partagées par les builders de formulaire et d’overlay.
+Shared primitives for the form and overlay builders.
 
-Cette lib porte ce que les deux éditeurs recopient déjà :
+This library owns what both editors already share:
 
-- presets d’apparence Frosted, Midnight, Ocean, Rose, Ink, Citrus
-- calcul de palette primaire / secondaire
-- helpers DOM pour lire un formulaire d’édition
-- chrome, settings, boot et CSS des pages de démo
+- Frosted, Midnight, Ocean, Rose, Ink, and Citrus appearance presets
+- primary / secondary palette generation
+- DOM helpers for reading an editor form
+- chrome, settings, boot, and CSS for demo pages
 
-Les builders produit gardent leurs nœuds métier : champs d’un côté,
-items d’overlay de l’autre. Les préfixes CSS et les thèmes runtime
-restent aussi locaux.
+Product builders keep their own domain nodes: fields on one side, overlay
+items on the other. CSS prefixes and runtime themes also stay local.
 
 ```js
 import {
@@ -21,10 +20,10 @@ import {
 } from "@octolo/js-builder";
 ```
 
-`js-builder` dépend de `@octolo/js-ui` et de `@octolo/js-overlay` pour le
-drawer des pages de démo. Il ne dépend pas de `js-dynamic-form`.
+`js-builder` depends on `@octolo/js-ui` and `@octolo/js-overlay` for the
+demo-page drawer. It does not depend on `js-dynamic-form`.
 
-## Commandes
+## Commands
 
 ```bash
 npm install
@@ -35,18 +34,18 @@ npm run build
 npm run audit
 ```
 
-## Publication
+## Publishing
 
-La publication passe par GitHub Actions et npm trusted publishing.
-Configure le Trusted Publisher du paquet `@octolo/js-builder` :
+Publishing uses GitHub Actions and npm trusted publishing.
+Configure the Trusted Publisher for `@octolo/js-builder`:
 
 - Organization: `octolo`
 - Repository: `js-builder`
 - Workflow filename: `publish.yml`
 - Allow direct `npm publish`
 
-La version de `package.json` doit correspondre au tag. Une version déjà
-présente sur npm ne peut pas être republiée.
+The `package.json` version must match the tag. A version already on npm
+cannot be published again.
 
 ```bash
 git tag v0.1.3
